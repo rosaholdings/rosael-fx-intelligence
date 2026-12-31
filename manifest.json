@@ -1,7 +1,7 @@
 {
   "name": "ROSAEL FX INTELLIGENCE",
   "short_name": "ROSAEL FX",
-  "description": "Forex market research workspace",
+  "description": "Recent economic release source monitor and forex market research workspace",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,4 +1,4 @@
-# ROSAEL FX INTELLIGENCE — v0.3.1
+# ROSAEL FX INTELLIGENCE — v0.4.0
 
 This is a static progressive web app (PWA) foundation designed for GitHub Pages.
 
@@ -17,4 +17,4 @@ This is a static progressive web app (PWA) foundation designed for GitHub Pages.
 ## Deploy
 Upload all seven files from this folder to the root of the `main` branch of the GitHub repository, replacing files with the same names. Do not upload only the ZIP file. Then commit the changes and allow GitHub Pages to redeploy.
 
-Version: 0.3.1
+Version: 0.4.0

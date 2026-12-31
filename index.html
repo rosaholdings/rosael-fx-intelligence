@@ -16,7 +16,7 @@
       <span class="brand-mark">R</span>
       <span><strong>ROSAEL</strong><small>FX INTELLIGENCE</small></span>
     </a>
-    <span class="version">v0.3.1</span>
+    <span class="version">v0.4.0</span>
   </header>
 
   <main>
@@ -43,6 +43,28 @@
       <p class="source-note">Source: World Bank World Development Indicators. If the request fails, check your internet connection and try again.</p>
     </section>
 
+    <section id="releasesView" class="module-view" hidden>
+      <div class="eyebrow">RECENT ECONOMIC INTELLIGENCE</div>
+      <h1>Recent releases</h1>
+      <p class="module-intro">Official statistical agencies and central banks. Open a source to inspect its latest published release, reference period and revisions. This first release-monitor build links to primary sources; it does not yet scrape or calculate live release surprises.</p>
+      <div class="notice"><strong>Data integrity:</strong> A release date is not the same as the observation period. Always check both. ROSAEL does not fill missing readings with estimates or label a source page as a live feed.</div>
+      <div class="release-filters">
+        <label for="releaseCountry">Economy</label>
+        <select id="releaseCountry" class="search">
+          <option value="all">All economies</option>
+          <option value="USD">United States (USD)</option>
+          <option value="EUR">Euro Area (EUR)</option>
+          <option value="AUD">Australia (AUD)</option>
+          <option value="CAD">Canada (CAD)</option>
+          <option value="JPY">Japan (JPY)</option>
+          <option value="NZD">New Zealand (NZD)</option>
+          <option value="CHF">Switzerland (CHF)</option>
+        </select>
+      </div>
+      <div id="releaseGrid" class="release-grid"></div>
+      <p class="source-note">Coverage: CPI/inflation, employment/unemployment, GDP and policy rates. PMI is included only where a public official source exists; many PMI surveys are privately licensed. Automated release-value ingestion is a later integration stage.</p>
+    </section>
+
     <section id="agentsView" class="module-view" hidden>
       <div class="eyebrow">COORDINATED RESEARCH</div>
       <h1>Agent centre</h1>
@@ -61,7 +83,7 @@
       <h1>Settings & sources</h1>
       <div class="panel">
         <h2>Build information</h2>
-        <p>Application version: <strong>0.3.1</strong></p>
+        <p>Application version: <strong>0.4.0</strong></p>
         <p>Economic data: World Bank public API (annual observations).</p>
         <p>Market prices: Not connected.</p>
         <p>MT5 integration: Not connected.</p>
@@ -98,11 +120,12 @@
   <nav class="bottom-nav" aria-label="Main navigation">
     <button class="nav-btn selected" data-view="marketsView" type="button">Markets</button>
     <button class="nav-btn" data-view="macroView" type="button">Macro</button>
+    <button class="nav-btn" data-view="releasesView" type="button">Releases</button>
     <button class="nav-btn" data-view="agentsView" type="button">Agents</button>
     <button class="nav-btn" data-view="alertsView" type="button">Alerts</button>
     <button class="nav-btn" data-view="settingsView" type="button">Settings</button>
   </nav>
-  <footer>ROSAEL FX INTELLIGENCE · v0.3.1 · Research workspace, not investment advice.</footer>
+  <footer>ROSAEL FX INTELLIGENCE · v0.4.0 · Research workspace, not investment advice.</footer>
   <script src="app.js"></script>
 </body>
 </html>

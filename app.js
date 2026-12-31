@@ -148,3 +148,56 @@ document.getElementById("updateMacroBtn").addEventListener("click", updateMacro)
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
+
+
+// Official release-source directory. These are source links, not scraped live readings.
+const releaseSources = [
+  {currency:"USD", economy:"United States", topic:"Inflation / CPI", provider:"Bureau of Labor Statistics", url:"https://www.bls.gov/cpi/", cadence:"Monthly"},
+  {currency:"USD", economy:"United States", topic:"Employment / unemployment", provider:"Bureau of Labor Statistics", url:"https://www.bls.gov/news.release/empsit.toc.htm", cadence:"Monthly"},
+  {currency:"USD", economy:"United States", topic:"GDP", provider:"Bureau of Economic Analysis", url:"https://www.bea.gov/data/gdp/gross-domestic-product", cadence:"Quarterly"},
+  {currency:"USD", economy:"United States", topic:"Policy rate", provider:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/openmarket.htm", cadence:"Scheduled decisions"},
+  {currency:"EUR", economy:"Euro Area", topic:"Inflation / HICP", provider:"Eurostat", url:"https://ec.europa.eu/eurostat/web/hicp", cadence:"Monthly"},
+  {currency:"EUR", economy:"Euro Area", topic:"Unemployment", provider:"Eurostat", url:"https://ec.europa.eu/eurostat/web/lfs", cadence:"Monthly"},
+  {currency:"EUR", economy:"Euro Area", topic:"GDP", provider:"Eurostat", url:"https://ec.europa.eu/eurostat/web/national-accounts", cadence:"Quarterly"},
+  {currency:"EUR", economy:"Euro Area", topic:"Policy rates", provider:"European Central Bank", url:"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html", cadence:"Scheduled decisions"},
+  {currency:"AUD", economy:"Australia", topic:"Inflation / CPI", provider:"Australian Bureau of Statistics", url:"https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia", cadence:"Monthly / quarterly series"},
+  {currency:"AUD", economy:"Australia", topic:"Employment / unemployment", provider:"Australian Bureau of Statistics", url:"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia", cadence:"Monthly"},
+  {currency:"AUD", economy:"Australia", topic:"GDP", provider:"Australian Bureau of Statistics", url:"https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product", cadence:"Quarterly"},
+  {currency:"AUD", economy:"Australia", topic:"Cash rate", provider:"Reserve Bank of Australia", url:"https://www.rba.gov.au/statistics/cash-rate/", cadence:"Scheduled decisions"},
+  {currency:"CAD", economy:"Canada", topic:"Inflation / CPI", provider:"Statistics Canada", url:"https://www.statcan.gc.ca/en/subjects-start/prices_and_price_indexes/consumer_price_indexes", cadence:"Monthly"},
+  {currency:"CAD", economy:"Canada", topic:"Employment / unemployment", provider:"Statistics Canada", url:"https://www.statcan.gc.ca/en/subjects-start/labour_", cadence:"Monthly"},
+  {currency:"CAD", economy:"Canada", topic:"GDP", provider:"Statistics Canada", url:"https://www.statcan.gc.ca/en/subjects-start/national_accounts", cadence:"Monthly / quarterly"},
+  {currency:"CAD", economy:"Canada", topic:"Policy rate", provider:"Bank of Canada", url:"https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/", cadence:"Scheduled decisions"},
+  {currency:"JPY", economy:"Japan", topic:"Inflation / CPI", provider:"Statistics Bureau of Japan", url:"https://www.stat.go.jp/english/data/cpi/", cadence:"Monthly"},
+  {currency:"JPY", economy:"Japan", topic:"Employment / unemployment", provider:"Statistics Bureau of Japan", url:"https://www.stat.go.jp/english/data/roudou/", cadence:"Monthly"},
+  {currency:"JPY", economy:"Japan", topic:"GDP", provider:"Cabinet Office, Government of Japan", url:"https://www.esri.cao.go.jp/en/sna/menu.html", cadence:"Quarterly"},
+  {currency:"JPY", economy:"Japan", topic:"Policy rate / monetary policy", provider:"Bank of Japan", url:"https://www.boj.or.jp/en/mopo/mpmdeci/index.htm", cadence:"Scheduled decisions"},
+  {currency:"NZD", economy:"New Zealand", topic:"Inflation / CPI", provider:"Stats NZ", url:"https://www.stats.govt.nz/topics/consumers-price-index/", cadence:"Quarterly"},
+  {currency:"NZD", economy:"New Zealand", topic:"Employment / unemployment", provider:"Stats NZ", url:"https://www.stats.govt.nz/topics/labour-market/", cadence:"Quarterly"},
+  {currency:"NZD", economy:"New Zealand", topic:"GDP", provider:"Stats NZ", url:"https://www.stats.govt.nz/topics/gross-domestic-product/", cadence:"Quarterly"},
+  {currency:"NZD", economy:"New Zealand", topic:"Official cash rate", provider:"Reserve Bank of New Zealand", url:"https://www.rbnz.govt.nz/monetary-policy/official-cash-rate-decisions", cadence:"Scheduled decisions"},
+  {currency:"CHF", economy:"Switzerland", topic:"Inflation / CPI", provider:"Federal Statistical Office", url:"https://www.bfs.admin.ch/bfs/en/home/statistics/prices/consumer-price-index.html", cadence:"Monthly"},
+  {currency:"CHF", economy:"Switzerland", topic:"Employment / unemployment", provider:"Federal Statistical Office", url:"https://www.bfs.admin.ch/bfs/en/home/statistics/work-income/employment-working-hours.html", cadence:"Quarterly / monthly indicators"},
+  {currency:"CHF", economy:"Switzerland", topic:"GDP", provider:"State Secretariat for Economic Affairs (SECO)", url:"https://www.seco.admin.ch/seco/en/home/wirtschaftslage---wirtschaftspolitik/Wirtschaftslage/bip-quartalsschaetzungen-.html", cadence:"Quarterly"},
+  {currency:"CHF", economy:"Switzerland", topic:"Policy rate", provider:"Swiss National Bank", url:"https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/monetary-policy-strategy", cadence:"Scheduled decisions"}
+];
+
+function renderReleaseSources(filter = "all") {
+  const grid = document.getElementById("releaseGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  const rows = releaseSources.filter(item => filter === "all" || item.currency === filter);
+  rows.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "release-card";
+    card.innerHTML = `<div class="release-head"><span class="tag">${item.currency}</span><span class="release-cadence">${item.cadence}</span></div>
+      <h2>${item.topic}</h2><p>${item.economy}</p><small>${item.provider}</small>
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer">Open official source ↗</a>`;
+    grid.appendChild(card);
+  });
+}
+const releaseCountry = document.getElementById("releaseCountry");
+if (releaseCountry) {
+  releaseCountry.addEventListener("change", () => renderReleaseSources(releaseCountry.value));
+  renderReleaseSources();
+}

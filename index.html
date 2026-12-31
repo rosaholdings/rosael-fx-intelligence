@@ -27,6 +27,7 @@
       <div class="hero-meta"><span>30 instruments</span><span>·</span><span>Live data not connected</span></div>
     </section>
 
+    <section id="marketsView">
     <section class="summary-grid">
       <article class="summary-card"><span>WATCHLIST</span><b id="instrumentCount">30</b><small>Instruments configured</small></article>
       <article class="summary-card"><span>VALID POIs</span><b>—</b><small>Awaiting market data</small></article>
@@ -57,14 +58,18 @@
       <div><strong>Foundation build — not trading signals</strong><p>Prices and POIs are intentionally blank. This version has no live broker feed or AI analysis connected. Never trade from placeholder information.</p></div>
     </section>
 
+    </section>
+    <section id="agentsView" class="module-view" hidden><div class="eyebrow">INTELLIGENCE WORKFORCE</div><h2>AI agent centre</h2><p class="module-intro">Seven specialist roles coordinate the research process. Agent roles are mapped; live model connections are not yet configured.</p><div id="agentList" class="agent-list"></div><div class="notice"><div class="notice-icon">ⓘ</div><div><strong>Connection status</strong><p>These are role definitions, not running AI agents. Model and data connections come in later stages.</p></div></div></section>
+    <section id="alertsView" class="module-view" hidden><div class="eyebrow">ALERT MANAGEMENT</div><h2>Notifications</h2><div class="empty-panel"><div class="empty-symbol">♧</div><strong>No active alerts</strong><p>Price monitoring will become available after a live market-data feed is connected.</p></div></section>
+    <section id="settingsView" class="module-view" hidden><div class="eyebrow">APPLICATION CONFIGURATION</div><h2>Settings</h2><div class="setting-card"><strong>Application</strong><p>ROSAEL FX INTELLIGENCE · Version 0.2.0</p></div><div class="setting-card"><strong>Market data</strong><p>Not connected. No broker credentials or API keys are stored in this application.</p></div><div class="setting-card"><strong>Analysis policy</strong><p>Never invent prices or POIs. Return “No clear prices” when evidence is missing or a setup is invalid.</p></div><div class="setting-card"><strong>Research sources</strong><p>Planned: central-bank publications, national statistics agencies, CFTC, EIA, OPEC and licensed news/data providers.</p></div></section>
     <footer>ROSAEL FX INTELLIGENCE <span>·</span> v0.1.0 <span>·</span> Built for disciplined analysis</footer>
   </main>
 
   <nav class="bottom-nav">
-    <a class="selected" href="#top"><span>▦</span>Markets</a>
-    <a href="#agents" id="agentsNav"><span>◈</span>AI agents</a>
-    <a href="#alerts" id="alertsNav"><span>♧</span>Alerts</a>
-    <a href="#settings" id="settingsNav"><span>⚙</span>Settings</a>
+    <a class="selected" href="#markets" data-view="markets"><span>▦</span>Markets</a>
+    <a href="#agents" data-view="agents"><span>◈</span>AI agents</a>
+    <a href="#alerts" data-view="alerts"><span>♧</span>Alerts</a>
+    <a href="#settings" data-view="settings"><span>⚙</span>Settings</a>
   </nav>
 
   <dialog id="detailDialog" class="detail-dialog">

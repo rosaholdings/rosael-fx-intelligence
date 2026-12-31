@@ -1,27 +1,150 @@
-const instruments=[{"symbol":"AUDCAD","type":"FX"},{"symbol":"AUDCHF","type":"FX"},{"symbol":"AUDJPY","type":"FX"},{"symbol":"AUDNZD","type":"FX"},{"symbol":"AUDUSD","type":"FX"},{"symbol":"CADCHF","type":"FX"},{"symbol":"CADJPY","type":"FX"},{"symbol":"CHFJPY","type":"FX"},{"symbol":"EURAUD","type":"FX"},{"symbol":"EURCAD","type":"FX"},{"symbol":"EURCHF","type":"FX"},{"symbol":"EURJPY","type":"FX"},{"symbol":"EURNZD","type":"FX"},{"symbol":"EURUSD","type":"FX"},{"symbol":"GBPAUD","type":"FX"},{"symbol":"GBPCAD","type":"FX"},{"symbol":"GBPCHF","type":"FX"},{"symbol":"GBPJPY","type":"FX"},{"symbol":"GBPNZD","type":"FX"},{"symbol":"GBPUSD","type":"FX"},{"symbol":"NZDCAD","type":"FX"},{"symbol":"NZDCHF","type":"FX"},{"symbol":"NZDJPY","type":"FX"},{"symbol":"NZDUSD","type":"FX"},{"symbol":"USDCAD","type":"FX"},{"symbol":"USDCHF","type":"FX"},{"symbol":"USDJPY","type":"FX"},{"symbol":"XAUUSD","type":"METAL"},{"symbol":"EURGBP","type":"FX"},{"symbol":"DXY","type":"INDEX"}];
-const agents=[
-["Macroeconomic Intelligence","Tracks economic conditions across the seven economies and the Eurozone.",["GDP, PMI, CPI and labour data","Central-bank policy and rate decisions","Growth, inflation and recession-risk classification"]],
-["Commodity & Cross-Asset Intelligence","Evaluates commodity and global risk drivers relevant to currencies.",["Oil, EIA inventories and OPEC","Iron ore, copper, China and dairy","Gold, real yields, equities and risk sentiment"]],
-["Currency Strength & Positioning","Compares currency performance, rate differentials and available positioning data.",["Independent currency strength","CFTC COT and positioning where available","Funding-currency and safe-haven analysis"]],
-["Technical & Liquidity Intelligence","Applies the D1/H4 and M15/H1 structural trading framework.",["D1 bias and H4 dealing range","Liquidity sweep, displacement and BOS/CHoCH","Order blocks, FVGs and execution confirmation"]],
-["Quantitative Validation","Tests proposed setups against historical data and measured outcomes.",["Backtesting and out-of-sample testing","Expectancy, drawdown and adverse excursion","Instrument-specific POI performance"]],
-["News & Event Intelligence","Monitors authorised news sources and scheduled economic events.",["Central-bank and government releases","Licensed news feeds where available","Event risk and POI invalidation checks"]],
-["Chief Intelligence Officer","Coordinates agent findings and decides whether evidence is sufficient to publish a setup.",["Cross-check macro and technical conclusions","Check data freshness and source quality","Reject conflicting or unsupported POIs"]]
+const instruments = [
+  "AUDCAD","AUDCHF","AUDJPY","AUDNZD","AUDUSD","CADCHF","CADJPY","CHFJPY",
+  "EURAUD","EURCAD","EURCHF","EURJPY","EURNZD","EURUSD","GBPAUD","GBPCAD",
+  "GBPCHF","GBPJPY","GBPNZD","GBPUSD","NZDCAD","NZDCHF","NZDJPY","NZDUSD",
+  "USDCAD","USDCHF","USDJPY","XAUUSD","EURGBP","DXY"
 ];
-const list=document.getElementById("instrumentList"),search=document.getElementById("searchInput");let activeFilter="ALL";
-function render(){const q=search.value.trim().toUpperCase(),shown=instruments.filter(x=>(activeFilter==="ALL"||x.type===activeFilter)&&x.symbol.includes(q));list.innerHTML="";if(!shown.length){list.innerHTML='<p class="muted">No matching instruments.</p>';return}shown.forEach(x=>{const row=document.createElement("button");row.className="instrument";row.type="button";row.innerHTML=`<div><span class="pair-name">${x.symbol}</span><span class="pair-type">${x.type==="FX"?"FOREX":x.type}</span></div><div class="quote"><label>CURRENT PRICE</label><b>Not connected</b></div><div class="quote long"><label>LONG POI</label><b>No clear prices</b></div>`;row.addEventListener("click",()=>openDetail(x));list.appendChild(row)});document.getElementById("instrumentCount").textContent=instruments.length}
-function openDetail(x){document.getElementById("detailContent").innerHTML=`<h2 class="detail-title">${x.symbol}</h2><div class="muted">Market feed not connected</div><div class="detail-grid"><div class="detail-box"><label>CURRENT PRICE</label><strong>Unavailable</strong></div><div class="detail-box"><label>DATA STATUS</label><strong style="color:var(--gold)">Awaiting connection</strong></div><div class="detail-box"><label>LONG POI</label><strong style="color:var(--teal)">No clear prices</strong></div><div class="detail-box"><label>SHORT POI</label><strong style="color:var(--red)">No clear prices</strong></div></div><div class="detail-section"><h3>Macro intelligence</h3><p>See the Macro tab for official annual baseline data. No pair-specific macro conclusion is generated yet.</p></div><div class="detail-section"><h3>Technical intelligence</h3><p>D1 bias, H4 structure, liquidity, sweep, displacement, BOS/CHoCH and M15/H1 confirmation are not yet calculated.</p></div><div class="detail-section"><h3>Decision</h3><p>No trade recommendation. There is no live price feed or validated technical analysis engine in this version.</p></div>`;document.getElementById("detailDialog").showModal()}
-function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
-search.addEventListener("input",render);document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;render()}));document.getElementById("closeDialog").addEventListener("click",()=>document.getElementById("detailDialog").close());document.getElementById("refreshBtn").addEventListener("click",()=>toast("Market feed is not connected."));
-function renderAgents(){document.getElementById("agentList").innerHTML=agents.map((a,i)=>`<article class="agent-card"><div class="agent-top"><h3>${i+1}. ${a[0]}</h3><span class="agent-status">NOT CONNECTED</span></div><p>${a[1]}</p><ul>${a[2].map(t=>`<li>${t}</li>`).join("")}</ul></article>`).join("")}
-function showView(v){["markets","macro","agents","alerts","settings"].forEach(k=>{const e=document.getElementById(k+"View");if(e)e.hidden=k!==v});document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("selected",a.dataset.view===v));window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".bottom-nav a[data-view]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showView(a.currentTarget.dataset.view)}));
-const economies=[{name:"United States",code:"USA",currency:"USD"},{name:"Euro Area",code:"EMU",currency:"EUR"},{name:"Australia",code:"AUS",currency:"AUD"},{name:"Canada",code:"CAN",currency:"CAD"},{name:"Japan",code:"JPN",currency:"JPY"},{name:"New Zealand",code:"NZL",currency:"NZD"},{name:"Switzerland",code:"CHE",currency:"CHF"}];
-const indicators=[{key:"gdp",id:"NY.GDP.MKTP.KD.ZG",label:"GDP growth",unit:"%"},{key:"inflation",id:"FP.CPI.TOTL.ZG",label:"Inflation",unit:"%"},{key:"unemployment",id:"SL.UEM.TOTL.ZS",label:"Unemployment",unit:"%"}];
-async function getLatest(country,indicator){const url=`https://api.worldbank.org/v2/country/${country}/indicator/${indicator}?format=json&per_page=8`;const response=await fetch(url);if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();const rows=Array.isArray(data)&&Array.isArray(data[1])?data[1]:[];return rows.find(x=>x.value!==null)||null}
-function regime(d){if(!d.gdp||!d.inflation||!d.unemployment)return "Insufficient data";const g=Number(d.gdp.value),i=Number(d.inflation.value),u=Number(d.unemployment.value);if(g<0&&u>=7)return "Recession warning (annual data)";if(g>2&&i<3&&u<6)return "Growth with moderate inflation";if(g>2&&i>=3)return "Growth with elevated inflation";if(g<=2&&i<3)return "Slow growth / disinflation";if(g<=0&&i>=3)return "Stagflation risk";return "Mixed conditions"}
-function fmt(x){return x?`${Number(x.value).toFixed(1)}%`:"Unavailable"}
-function freshnessLabel(d){const years=[d.gdp,d.inflation,d.unemployment].filter(Boolean).map(x=>Number(x.date));if(!years.length)return "No observations";const oldest=Math.min(...years),newest=Math.max(...years);return oldest===newest?`Observation year: ${newest}`:`Years differ: ${oldest}–${newest}`}
-async function loadMacro(){const status=document.getElementById("macroStatus"),grid=document.getElementById("macroGrid"),btn=document.getElementById("macroRefresh");btn.disabled=true;status.textContent="Retrieving public data…";grid.innerHTML="";let ok=0;for(const c of economies){const card=document.createElement("article");card.className="macro-card";card.innerHTML=`<div class="macro-card-head"><div><strong>${c.name}</strong><small>${c.currency}</small></div><span class="agent-status">LOADING</span></div><div class="macro-values">Loading official observations…</div>`;grid.appendChild(card);try{const vals=await Promise.all(indicators.map(x=>getLatest(c.code,x.id)));const d={};indicators.forEach((x,i)=>d[x.key]=vals[i]);const regimeText=regime(d);card.querySelector(".agent-status").textContent="DATA RECEIVED";card.querySelector(".macro-values").innerHTML=`<div><span>GDP growth</span><b>${fmt(d.gdp)}</b><small>${d.gdp?.date||"—"}</small></div><div><span>Inflation</span><b>${fmt(d.inflation)}</b><small>${d.inflation?.date||"—"}</small></div><div><span>Unemployment</span><b>${fmt(d.unemployment)}</b><small>${d.unemployment?.date||"—"}</small></div><p class="regime-line"><span>Rule-based snapshot</span><b>${regimeText}</b></p><small class="freshness">${freshnessLabel(d)} · Source: World Bank WDI</small>`;ok++}catch(e){card.querySelector(".agent-status").textContent="UNAVAILABLE";card.querySelector(".macro-values").textContent="Could not retrieve data. Try again later.";}}status.textContent=`Completed: ${ok}/${economies.length} economies retrieved · ${new Date().toLocaleString()}`;btn.disabled=false}
-document.getElementById("macroRefresh").addEventListener("click",loadMacro);
-render();renderAgents();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+const agents = [
+  ["Macroeconomic Intelligence","Tracks growth, inflation, employment and central-bank policy."],
+  ["Commodity & Cross-Asset Intelligence","Monitors oil, metals, gold, yields and risk sentiment."],
+  ["Currency Strength & Positioning","Compares currency performance and available positioning data."],
+  ["Technical & Liquidity Intelligence","Maps D1/H4 structure, liquidity, displacement and POIs."],
+  ["Quantitative Validation","Tests historical behaviour and reports limitations."],
+  ["News & Event Intelligence","Tracks scheduled releases and verified market-moving news."],
+  ["Chief Intelligence Officer","Combines specialist findings and flags conflicts or missing evidence."]
+];
+
+const views = [...document.querySelectorAll(".module-view")];
+function showView(id) {
+  views.forEach(v => { const active = v.id === id; v.hidden = !active; v.classList.toggle("active", active); });
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("selected", b.dataset.view === id));
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => showView(btn.dataset.view));
+});
+
+function renderMarkets(filter = "") {
+  const grid = document.getElementById("marketGrid");
+  const matches = instruments.filter(s => s.toLowerCase().includes(filter.toLowerCase()));
+  grid.innerHTML = "";
+  matches.forEach(symbol => {
+    const button = document.createElement("button");
+    button.className = "market-card";
+    button.type = "button";
+    button.innerHTML = `<strong>${symbol}</strong><span>Open analysis workspace →</span>`;
+    button.addEventListener("click", () => {
+      document.getElementById("detailSymbol").textContent = symbol;
+      showView("detailView");
+    });
+    grid.appendChild(button);
+  });
+  if (!matches.length) grid.innerHTML = '<div class="empty-state">No matching instruments.</div>';
+}
+renderMarkets();
+document.getElementById("marketSearch").addEventListener("input", e => renderMarkets(e.target.value));
+
+const agentGrid = document.getElementById("agentGrid");
+agents.forEach(([name, description]) => {
+  const card = document.createElement("article");
+  card.className = "agent-card";
+  card.innerHTML = `<span class="tag">PLANNED ROLE · NOT CONNECTED</span><h2>${name}</h2><p>${description}</p>`;
+  agentGrid.appendChild(card);
+});
+
+document.getElementById("backToMarkets").addEventListener("click", () => showView("marketsView"));
+
+const countries = [
+  {name:"United States", code:"USA"},
+  {name:"Euro Area", code:"EMU"},
+  {name:"Australia", code:"AUS"},
+  {name:"Canada", code:"CAN"},
+  {name:"Japan", code:"JPN"},
+  {name:"New Zealand", code:"NZL"},
+  {name:"Switzerland", code:"CHE"}
+];
+const indicators = [
+  {key:"gdp", label:"GDP growth", code:"NY.GDP.MKTP.KD.ZG", unit:"%"},
+  {key:"inflation", label:"Inflation", code:"FP.CPI.TOTL.ZG", unit:"%"},
+  {key:"unemployment", label:"Unemployment", code:"SL.UEM.TOTL.ZS", unit:"%"}
+];
+
+function formatValue(value, unit) {
+  return value === null || value === undefined ? "Unavailable" : `${Number(value).toFixed(1)}${unit}`;
+}
+function classifyMacro(data) {
+  const gdp = data.gdp?.value;
+  const inflation = data.inflation?.value;
+  const unemployment = data.unemployment?.value;
+  if (gdp == null || inflation == null || unemployment == null) return "Insufficient observations for a basic regime summary.";
+  if (gdp < 0 && inflation > 4) return "Annual data suggests stagflation pressure; confirm with newer releases.";
+  if (gdp < 0) return "Annual GDP contraction; recession risk needs confirmation from newer data.";
+  if (gdp > 2 && inflation < 3) return "Growth with comparatively contained inflation; expansionary backdrop.";
+  if (inflation >= 4) return "Elevated annual inflation; assess current policy and newer CPI releases.";
+  return "Mixed or moderate annual conditions; no strong regime conclusion.";
+}
+
+async function fetchIndicator(countryCode, indicatorCode) {
+  const url = `https://api.worldbank.org/v2/country/${countryCode}/indicator/${indicatorCode}?format=json&per_page=20`;
+  const response = await fetch(url, {headers: {"Accept":"application/json"}});
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const payload = await response.json();
+  const rows = Array.isArray(payload) && Array.isArray(payload[1]) ? payload[1] : [];
+  const latest = rows.find(row => row.value !== null && row.value !== undefined);
+  return latest ? {value: latest.value, year: latest.date} : {value:null, year:null};
+}
+
+async function loadCountry(country) {
+  const result = {};
+  for (const indicator of indicators) {
+    result[indicator.key] = await fetchIndicator(country.code, indicator.code);
+  }
+  return result;
+}
+
+function macroCard(country, data) {
+  const card = document.createElement("article");
+  card.className = "macro-card";
+  const years = indicators.map(i => data[i.key]?.year).filter(Boolean);
+  const yearText = years.length ? `Latest available observation years: ${[...new Set(years)].join(", ")}` : "Observation year unavailable";
+  card.innerHTML = `<div class="macro-card-head"><h2>${country.name}</h2><span class="tag">WORLD BANK</span></div>
+    <div class="metric-row">${indicators.map(i => `<div class="metric"><span>${i.label}</span><strong>${formatValue(data[i.key]?.value, i.unit)}</strong><small>${data[i.key]?.year || "No year"}</small></div>`).join("")}</div>
+    <p class="regime"><strong>Basic context:</strong> ${classifyMacro(data)}</p>
+    <p class="source-note">${yearText}</p>`;
+  return card;
+}
+
+async function updateMacro() {
+  const button = document.getElementById("updateMacroBtn");
+  const status = document.getElementById("macroStatus");
+  const grid = document.getElementById("macroGrid");
+  button.disabled = true;
+  button.textContent = "Updating…";
+  status.textContent = "Requesting World Bank observations…";
+  grid.innerHTML = "";
+  let success = 0;
+  for (const country of countries) {
+    const placeholder = document.createElement("article");
+    placeholder.className = "macro-card";
+    placeholder.innerHTML = `<h2>${country.name}</h2><p class="muted">Loading annual observations…</p>`;
+    grid.appendChild(placeholder);
+    try {
+      const data = await loadCountry(country);
+      placeholder.replaceWith(macroCard(country, data));
+      success++;
+      status.textContent = `Loaded ${success} of ${countries.length} economies…`;
+    } catch (error) {
+      placeholder.innerHTML = `<h2>${country.name}</h2><p class="error">Could not retrieve data. Check connection and retry.</p>`;
+    }
+  }
+  status.textContent = `Finished: ${success} of ${countries.length} economies loaded.`;
+  button.disabled = false;
+  button.textContent = "Update data";
+}
+document.getElementById("updateMacroBtn").addEventListener("click", updateMacro);
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}

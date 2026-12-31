@@ -1,82 +1,49 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1422">
-  <meta name="description" content="ROSAEL FX INTELLIGENCE — Forex market research and POI workspace.">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <title>ROSAEL FX INTELLIGENCE</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1422">
+<meta name="description" content="ROSAEL FX INTELLIGENCE — Forex market research and POI workspace.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><title>ROSAEL FX INTELLIGENCE</title>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">R</div>
-      <div><strong>ROSAEL FX</strong><small>INTELLIGENCE</small></div>
-    </div>
-    <div class="status"><span class="dot"></span> FOUNDATION MODE</div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow">INSTITUTIONAL MARKET WORKSPACE</div>
-      <h1>See the market.<br><span>Understand the draw.</span></h1>
-      <p>One workspace for macro intelligence, market structure and precision points of interest.</p>
-      <div class="hero-meta"><span>30 instruments</span><span>·</span><span>Live data not connected</span></div>
-    </section>
-
-    <section id="marketsView">
-    <section class="summary-grid">
-      <article class="summary-card"><span>WATCHLIST</span><b id="instrumentCount">30</b><small>Instruments configured</small></article>
-      <article class="summary-card"><span>VALID POIs</span><b>—</b><small>Awaiting market data</small></article>
-      <article class="summary-card"><span>MARKET FEED</span><b class="amber">OFF</b><small>No broker connected</small></article>
-    </section>
-
-    <section class="section-head">
-      <div><div class="eyebrow">MARKET MONITOR</div><h2>Instrument watchlist</h2></div>
-      <button id="refreshBtn" class="ghost-btn" type="button">↻ Refresh</button>
-    </section>
-
-    <label class="search-wrap">
-      <span>⌕</span>
-      <input id="searchInput" type="search" placeholder="Search instrument, e.g. EURUSD" autocomplete="off">
-    </label>
-
-    <div class="filter-row" role="group" aria-label="Instrument filter">
-      <button class="filter active" data-filter="ALL">All 30</button>
-      <button class="filter" data-filter="FX">Forex</button>
-      <button class="filter" data-filter="METAL">Metals</button>
-      <button class="filter" data-filter="INDEX">Index</button>
-    </div>
-
-    <section id="instrumentList" class="instrument-list" aria-live="polite"></section>
-
-    <section class="notice">
-      <div class="notice-icon">ⓘ</div>
-      <div><strong>Foundation build — not trading signals</strong><p>Prices and POIs are intentionally blank. This version has no live broker feed or AI analysis connected. Never trade from placeholder information.</p></div>
-    </section>
-
-    </section>
-    <section id="agentsView" class="module-view" hidden><div class="eyebrow">INTELLIGENCE WORKFORCE</div><h2>AI agent centre</h2><p class="module-intro">Seven specialist roles coordinate the research process. Agent roles are mapped; live model connections are not yet configured.</p><div id="agentList" class="agent-list"></div><div class="notice"><div class="notice-icon">ⓘ</div><div><strong>Connection status</strong><p>These are role definitions, not running AI agents. Model and data connections come in later stages.</p></div></div></section>
-    <section id="alertsView" class="module-view" hidden><div class="eyebrow">ALERT MANAGEMENT</div><h2>Notifications</h2><div class="empty-panel"><div class="empty-symbol">♧</div><strong>No active alerts</strong><p>Price monitoring will become available after a live market-data feed is connected.</p></div></section>
-    <section id="settingsView" class="module-view" hidden><div class="eyebrow">APPLICATION CONFIGURATION</div><h2>Settings</h2><div class="setting-card"><strong>Application</strong><p>ROSAEL FX INTELLIGENCE · Version 0.2.0</p></div><div class="setting-card"><strong>Market data</strong><p>Not connected. No broker credentials or API keys are stored in this application.</p></div><div class="setting-card"><strong>Analysis policy</strong><p>Never invent prices or POIs. Return “No clear prices” when evidence is missing or a setup is invalid.</p></div><div class="setting-card"><strong>Research sources</strong><p>Planned: central-bank publications, national statistics agencies, CFTC, EIA, OPEC and licensed news/data providers.</p></div></section>
-    <footer>ROSAEL FX INTELLIGENCE <span>·</span> v0.1.0 <span>·</span> Built for disciplined analysis</footer>
-  </main>
-
-  <nav class="bottom-nav">
-    <a class="selected" href="#markets" data-view="markets"><span>▦</span>Markets</a>
-    <a href="#agents" data-view="agents"><span>◈</span>AI agents</a>
-    <a href="#alerts" data-view="alerts"><span>♧</span>Alerts</a>
-    <a href="#settings" data-view="settings"><span>⚙</span>Settings</a>
-  </nav>
-
-  <dialog id="detailDialog" class="detail-dialog">
-    <div class="dialog-top"><button id="closeDialog" class="close-btn" aria-label="Close">×</button><span class="eyebrow">INSTRUMENT ANALYSIS</span></div>
-    <div id="detailContent"></div>
-  </dialog>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="topbar"><div class="brand"><div class="brand-mark">R</div><div><strong>ROSAEL FX</strong><small>INTELLIGENCE</small></div></div><div class="status"><span class="dot"></span> DATA FOUNDATION</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">INSTITUTIONAL MARKET WORKSPACE</div><h1>See the market.<br><span>Understand the draw.</span></h1><p>One workspace for macro intelligence, market structure and precision points of interest.</p><div class="hero-meta"><span>30 instruments</span><span>·</span><span>Macro baseline connected</span></div></section>
+<section id="marketsView">
+<section class="summary-grid">
+<article class="summary-card"><span>WATCHLIST</span><b id="instrumentCount">30</b><small>Instruments configured</small></article>
+<article class="summary-card"><span>VALID POIs</span><b>—</b><small>Awaiting market data</small></article>
+<article class="summary-card"><span>MARKET FEED</span><b class="amber">OFF</b><small>No broker connected</small></article>
+</section>
+<section class="section-head"><div><div class="eyebrow">MARKET MONITOR</div><h2>Instrument watchlist</h2></div><button id="refreshBtn" class="ghost-btn" type="button">↻ Refresh</button></section>
+<label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search instrument, e.g. EURUSD" autocomplete="off"></label>
+<div class="filter-row" role="group" aria-label="Instrument filter"><button class="filter active" data-filter="ALL">All 30</button><button class="filter" data-filter="FX">Forex</button><button class="filter" data-filter="METAL">Metals</button><button class="filter" data-filter="INDEX">Index</button></div>
+<section id="instrumentList" class="instrument-list" aria-live="polite"></section>
+<section class="notice"><div class="notice-icon">ⓘ</div><div><strong>Market feed not connected — not trading signals</strong><p>Prices and POIs remain blank. Macro baseline data is separate from live market prices and does not create trade signals.</p></div></section>
+</section>
+<section id="macroView" class="module-view" hidden>
+<div class="eyebrow">ECONOMIC INTELLIGENCE ENGINE</div><h2>Macro dashboard</h2>
+<p class="module-intro">Public World Bank API · latest available annual observations. These are slow-moving background indicators, not the latest two-month releases or trading signals.</p>
+<div class="macro-toolbar"><span id="macroStatus" class="data-status">Not yet refreshed</span><button id="macroRefresh" class="ghost-btn">↻ Update data</button></div>
+<div id="macroGrid" class="macro-grid"><div class="empty-panel">Tap “Update data” to retrieve the latest available observations.</div></div>
+<div class="notice"><div class="notice-icon">ⓘ</div><div><strong>Important data limitation</strong><p>Annual GDP, inflation and unemployment data can lag current conditions. ROSAEL will not infer a current economic regime from stale annual data. Euro-area coverage is shown as a World Bank aggregate and must be cross-checked with Eurostat/ECB releases.</p></div></div>
+<div class="source-card"><strong>Source & methodology</strong><p>World Bank World Development Indicators. GDP growth: annual %. Inflation: consumer prices, annual %. Unemployment: ILO modelled estimate, annual % of labour force. Each value displays its observation year.</p><a href="https://data.worldbank.org/" target="_blank" rel="noopener">Open World Bank data ↗</a></div>
+</section>
+<section id="agentsView" class="module-view" hidden><div class="eyebrow">INTELLIGENCE WORKFORCE</div><h2>AI agent centre</h2><p class="module-intro">Seven specialist roles coordinate the research process. Live AI model connections are not configured.</p><div id="agentList" class="agent-list"></div><div class="notice"><div class="notice-icon">ⓘ</div><div><strong>Connection status</strong><p>These are role definitions, not running AI agents. Data retrieval and rule-based calculations are separate from AI reasoning.</p></div></div></section>
+<section id="alertsView" class="module-view" hidden><div class="eyebrow">ALERT MANAGEMENT</div><h2>Notifications</h2><div class="empty-panel"><div class="empty-symbol">♧</div><strong>No active alerts</strong><p>Price monitoring will become available after a live market-data feed is connected.</p></div></section>
+<section id="settingsView" class="module-view" hidden><div class="eyebrow">APPLICATION CONFIGURATION</div><h2>Settings</h2><div class="setting-card"><strong>Application</strong><p>ROSAEL FX INTELLIGENCE · Version 0.3.0</p></div><div class="setting-card"><strong>Macro data</strong><p>World Bank public API · annual observations · no API key required.</p></div><div class="setting-card"><strong>Market data</strong><p>Not connected. No broker credentials or API keys are stored in this application.</p></div><div class="setting-card"><strong>Analysis policy</strong><p>Never invent prices or POIs. Show source dates and distinguish stale data from current conditions.</p></div></section>
+<footer>ROSAEL FX INTELLIGENCE <span>·</span> v0.3.0 <span>·</span> Built for disciplined analysis</footer>
+</main>
+<nav class="bottom-nav">
+<a class="selected" href="#markets" data-view="markets"><span>▦</span>Markets</a>
+<a href="#macro" data-view="macro"><span>◉</span>Macro</a>
+<a href="#agents" data-view="agents"><span>◈</span>AI agents</a>
+<a href="#alerts" data-view="alerts"><span>♧</span>Alerts</a>
+<a href="#settings" data-view="settings"><span>⚙</span>Settings</a>
+</nav>
+<dialog id="detailDialog" class="detail-dialog"><div class="dialog-top"><button id="closeDialog" class="close-btn" aria-label="Close">×</button><span class="eyebrow">INSTRUMENT ANALYSIS</span></div><div id="detailContent"></div></dialog>
+<div id="toast" class="toast" role="status"></div><script src="app.js"></script>
+</body></html>

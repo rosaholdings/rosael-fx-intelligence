@@ -1,0 +1,17 @@
+{
+  "name": "ROSAEL FX INTELLIGENCE",
+  "short_name": "ROSAEL FX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09111d",
+  "theme_color": "#0b1422",
+  "description": "Forex market research and POI workspace",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

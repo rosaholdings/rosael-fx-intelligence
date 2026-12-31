@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1422">
+  <meta name="description" content="ROSAEL FX INTELLIGENCE — Forex market research and POI workspace.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>ROSAEL FX INTELLIGENCE</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div><strong>ROSAEL FX</strong><small>INTELLIGENCE</small></div>
+    </div>
+    <div class="status"><span class="dot"></span> FOUNDATION MODE</div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">INSTITUTIONAL MARKET WORKSPACE</div>
+      <h1>See the market.<br><span>Understand the draw.</span></h1>
+      <p>One workspace for macro intelligence, market structure and precision points of interest.</p>
+      <div class="hero-meta"><span>30 instruments</span><span>·</span><span>Live data not connected</span></div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card"><span>WATCHLIST</span><b id="instrumentCount">30</b><small>Instruments configured</small></article>
+      <article class="summary-card"><span>VALID POIs</span><b>—</b><small>Awaiting market data</small></article>
+      <article class="summary-card"><span>MARKET FEED</span><b class="amber">OFF</b><small>No broker connected</small></article>
+    </section>
+
+    <section class="section-head">
+      <div><div class="eyebrow">MARKET MONITOR</div><h2>Instrument watchlist</h2></div>
+      <button id="refreshBtn" class="ghost-btn" type="button">↻ Refresh</button>
+    </section>
+
+    <label class="search-wrap">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search instrument, e.g. EURUSD" autocomplete="off">
+    </label>
+
+    <div class="filter-row" role="group" aria-label="Instrument filter">
+      <button class="filter active" data-filter="ALL">All 30</button>
+      <button class="filter" data-filter="FX">Forex</button>
+      <button class="filter" data-filter="METAL">Metals</button>
+      <button class="filter" data-filter="INDEX">Index</button>
+    </div>
+
+    <section id="instrumentList" class="instrument-list" aria-live="polite"></section>
+
+    <section class="notice">
+      <div class="notice-icon">ⓘ</div>
+      <div><strong>Foundation build — not trading signals</strong><p>Prices and POIs are intentionally blank. This version has no live broker feed or AI analysis connected. Never trade from placeholder information.</p></div>
+    </section>
+
+    <footer>ROSAEL FX INTELLIGENCE <span>·</span> v0.1.0 <span>·</span> Built for disciplined analysis</footer>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="selected" href="#top"><span>▦</span>Markets</a>
+    <a href="#agents" id="agentsNav"><span>◈</span>AI agents</a>
+    <a href="#alerts" id="alertsNav"><span>♧</span>Alerts</a>
+    <a href="#settings" id="settingsNav"><span>⚙</span>Settings</a>
+  </nav>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-top"><button id="closeDialog" class="close-btn" aria-label="Close">×</button><span class="eyebrow">INSTRUMENT ANALYSIS</span></div>
+    <div id="detailContent"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

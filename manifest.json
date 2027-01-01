@@ -1,7 +1,7 @@
 {
   "name": "ROSAEL FX INTELLIGENCE",
   "short_name": "ROSAEL FX",
-  "description": "Recent economic release source monitor and forex market research workspace",
+  "description": "Free multi-agent forex research workspace with POI engine, macro and currency strength",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

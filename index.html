@@ -1,131 +1,261 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="ROSAEL FX INTELLIGENCE — structured forex market research workspace.">
-  <title>ROSAEL FX INTELLIGENCE</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="ROSAEL FX Intelligence — free multi-agent forex research workspace" />
+  <title>ROSAEL FX Intelligence</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="ROSAEL home">
-      <span class="brand-mark">R</span>
-      <span><strong>ROSAEL</strong><small>FX INTELLIGENCE</small></span>
-    </a>
-    <span class="version">v0.4.0</span>
-  </header>
-
-  <main>
-    <section id="marketsView" class="module-view active">
-      <div class="eyebrow">MARKET MONITOR</div>
-      <h1>Instrument universe</h1>
-      <p class="module-intro">Select an instrument to open its research workspace. Live prices and trade signals are not connected yet.</p>
-      <input id="marketSearch" class="search" type="search" placeholder="Search instruments…" aria-label="Search instruments">
-      <div id="marketGrid" class="market-grid"></div>
-    </section>
-
-    <section id="macroView" class="module-view" hidden>
-      <div class="eyebrow">ECONOMIC INTELLIGENCE ENGINE</div>
-      <h1>Macro dashboard</h1>
-      <p class="module-intro">Public World Bank API · latest available annual observations. These are slow-moving background indicators, not the latest two-month releases or trading signals.</p>
-      <div class="macro-actions">
-        <button id="updateMacroBtn" class="primary-btn" type="button">Update data</button>
-        <span id="macroStatus" class="status" role="status">Not yet updated</span>
+  <!-- LOGIN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-large">
+        <span class="brand-mark">R</span>
+        <div>
+          <strong>ROSAEL</strong>
+          <small>FX INTELLIGENCE</small>
+        </div>
       </div>
-      <div class="notice"><strong>Data limitation:</strong> World Bank indicators are annual and may be delayed. They provide long-term economic context, not current central-bank decisions or short-term market direction.</div>
-      <div id="macroGrid" class="macro-grid">
-        <div class="empty-state">Tap <strong>Update data</strong> to request the latest available annual observations.</div>
-      </div>
-      <p class="source-note">Source: World Bank World Development Indicators. If the request fails, check your internet connection and try again.</p>
-    </section>
+      <p class="login-sub">Free local intelligence workspace · No paid services required</p>
+      <form id="loginForm">
+        <label>Display name
+          <input id="loginName" type="text" placeholder="Trader" required autocomplete="username" />
+        </label>
+        <label>PIN (local only, min 4 digits)
+          <input id="loginPin" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" placeholder="••••" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="primary-btn full">Enter workspace</button>
+      </form>
+      <p class="login-note">Credentials stay in this browser only. No server account is created.</p>
+    </div>
+  </div>
 
-    <section id="releasesView" class="module-view" hidden>
-      <div class="eyebrow">RECENT ECONOMIC INTELLIGENCE</div>
-      <h1>Recent releases</h1>
-      <p class="module-intro">Official statistical agencies and central banks. Open a source to inspect its latest published release, reference period and revisions. This first release-monitor build links to primary sources; it does not yet scrape or calculate live release surprises.</p>
-      <div class="notice"><strong>Data integrity:</strong> A release date is not the same as the observation period. Always check both. ROSAEL does not fill missing readings with estimates or label a source page as a live feed.</div>
-      <div class="release-filters">
-        <label for="releaseCountry">Economy</label>
-        <select id="releaseCountry" class="search">
-          <option value="all">All economies</option>
-          <option value="USD">United States (USD)</option>
-          <option value="EUR">Euro Area (EUR)</option>
-          <option value="AUD">Australia (AUD)</option>
-          <option value="CAD">Canada (CAD)</option>
-          <option value="JPY">Japan (JPY)</option>
-          <option value="NZD">New Zealand (NZD)</option>
-          <option value="CHF">Switzerland (CHF)</option>
-        </select>
+  <!-- APP SHELL -->
+  <div id="appShell" class="app-shell" hidden>
+    <header class="top-bar">
+      <a href="#" class="brand" id="homeBtn" aria-label="ROSAEL home">
+        <span class="brand-mark">R</span>
+        <span><strong>ROSAEL</strong><small>FX INTELLIGENCE</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="userBadge" class="user-badge"></span>
+        <span class="version">v1.0.0-free</span>
       </div>
-      <div id="releaseGrid" class="release-grid"></div>
-      <p class="source-note">Coverage: CPI/inflation, employment/unemployment, GDP and policy rates. PMI is included only where a public official source exists; many PMI surveys are privately licensed. Automated release-value ingestion is a later integration stage.</p>
-    </section>
+    </header>
 
-    <section id="agentsView" class="module-view" hidden>
-      <div class="eyebrow">COORDINATED RESEARCH</div>
-      <h1>Agent centre</h1>
-      <p class="module-intro">These are planned specialist roles. They are not running AI agents and are not connected to external feeds yet.</p>
-      <div id="agentGrid" class="agent-grid"></div>
-    </section>
+    <main>
+      <!-- DASHBOARD -->
+      <section id="dashboardView" class="module-view active">
+        <div class="eyebrow">COMMAND CENTER</div>
+        <h1>Dashboard</h1>
+        <p class="module-intro">Overview of market strength, latest intelligence cycle and quick actions.</p>
 
-    <section id="alertsView" class="module-view" hidden>
-      <div class="eyebrow">MONITORING</div>
-      <h1>Alerts</h1>
-      <div class="empty-state">Price alerts, POI proximity notifications and push notifications are not connected in this build.</div>
-    </section>
+        <div class="dash-grid">
+          <article class="dash-card">
+            <h3>Last cycle</h3>
+            <p id="lastCycleTime" class="big-stat">—</p>
+            <button id="runCycleBtn" class="primary-btn">Run full intelligence cycle</button>
+          </article>
+          <article class="dash-card">
+            <h3>Active instruments</h3>
+            <p class="big-stat">30</p>
+            <p class="muted">Major + cross pairs + XAUUSD + DXY</p>
+          </article>
+          <article class="dash-card">
+            <h3>Currency strength (top)</h3>
+            <div id="strengthTop" class="strength-list">Loading…</div>
+          </article>
+          <article class="dash-card">
+            <h3>System status</h3>
+            <ul class="status-list" id="systemStatus">
+              <li><span class="dot green"></span> Client engine online</li>
+              <li><span class="dot yellow"></span> Live MT5: demo / offline</li>
+              <li><span class="dot green"></span> Local history ready</li>
+            </ul>
+          </article>
+        </div>
 
-    <section id="settingsView" class="module-view" hidden>
-      <div class="eyebrow">APPLICATION CONFIGURATION</div>
-      <h1>Settings & sources</h1>
-      <div class="panel">
-        <h2>Build information</h2>
-        <p>Application version: <strong>0.4.0</strong></p>
-        <p>Economic data: World Bank public API (annual observations).</p>
-        <p>Market prices: Not connected.</p>
-        <p>MT5 integration: Not connected.</p>
-        <p>AI analysis engine: Not connected.</p>
-      </div>
-      <div class="panel">
-        <h2>Data integrity</h2>
-        <p>ROSAEL must distinguish verified data, delayed data, unavailable data and analytical interpretation. It must never invent prices, economic releases or trade signals.</p>
-      </div>
-    </section>
+        <h2 class="section-title">Quick instruments</h2>
+        <div id="quickGrid" class="market-grid"></div>
+      </section>
 
-    <section id="detailView" class="module-view" hidden>
-      <button id="backToMarkets" class="text-btn" type="button">← Back to instruments</button>
-      <div class="eyebrow">INSTRUMENT WORKSPACE</div>
-      <h1 id="detailSymbol">EURUSD</h1>
-      <p class="module-intro">Structured analysis workspace. No live market feed or validated POI is available in this build.</p>
-      <div class="panel">
-        <h2>Market data</h2>
-        <p class="muted">No live price connected.</p>
-      </div>
-      <div class="panel">
-        <h2>Technical structure</h2>
-        <p class="muted">D1 bias, H4 structure, liquidity mapping and M15/H1 confirmation will appear here after a verified market-data connection is implemented.</p>
-      </div>
-      <div class="panel">
-        <h2>Trade locations</h2>
-        <p><strong>Long POI:</strong> No clear prices</p>
-        <p><strong>Short POI:</strong> No clear prices</p>
-        <p class="muted">No trade recommendation is being issued.</p>
-      </div>
-    </section>
-  </main>
+      <!-- MARKETS -->
+      <section id="marketsView" class="module-view" hidden>
+        <div class="eyebrow">MARKET MONITOR</div>
+        <h1>Instrument universe</h1>
+        <p class="module-intro">30 instruments. Select any pair for full research workspace.</p>
+        <input id="marketSearch" class="search" type="search" placeholder="Search instruments…" aria-label="Search instruments" />
+        <div id="marketGrid" class="market-grid"></div>
+      </section>
 
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="nav-btn selected" data-view="marketsView" type="button">Markets</button>
-    <button class="nav-btn" data-view="macroView" type="button">Macro</button>
-    <button class="nav-btn" data-view="releasesView" type="button">Releases</button>
-    <button class="nav-btn" data-view="agentsView" type="button">Agents</button>
-    <button class="nav-btn" data-view="alertsView" type="button">Alerts</button>
-    <button class="nav-btn" data-view="settingsView" type="button">Settings</button>
-  </nav>
-  <footer>ROSAEL FX INTELLIGENCE · v0.4.0 · Research workspace, not investment advice.</footer>
+      <!-- PAIR DETAIL -->
+      <section id="detailView" class="module-view" hidden>
+        <div class="eyebrow">PAIR WORKSPACE</div>
+        <div class="detail-header">
+          <h1 id="detailSymbol">EURUSD</h1>
+          <button id="backToMarkets" class="ghost-btn">← Markets</button>
+        </div>
+        <div class="price-row">
+          <div>
+            <span class="label">Last</span>
+            <span id="detailPrice" class="price">—</span>
+          </div>
+          <div>
+            <span class="label">Change</span>
+            <span id="detailChange" class="change">—</span>
+          </div>
+          <div>
+            <span class="label">Source</span>
+            <span id="detailSource" class="muted">Frankfurter / synthetic</span>
+          </div>
+        </div>
+
+        <div class="tab-bar" id="detailTabs">
+          <button class="tab active" data-tab="overview">Overview</button>
+          <button class="tab" data-tab="technical">Technical</button>
+          <button class="tab" data-tab="poi">POI Engine</button>
+          <button class="tab" data-tab="agents">Agents</button>
+          <button class="tab" data-tab="history">History</button>
+        </div>
+
+        <div id="tab-overview" class="tab-panel active">
+          <div class="card">
+            <h3>Summary</h3>
+            <p id="pairSummary">Run analysis to generate intelligence summary.</p>
+            <button id="analyzePairBtn" class="primary-btn">Analyze this pair</button>
+          </div>
+          <div class="card">
+            <h3>Key levels (calculated)</h3>
+            <div id="keyLevels" class="levels">—</div>
+          </div>
+        </div>
+
+        <div id="tab-technical" class="tab-panel" hidden>
+          <div class="card">
+            <h3>Indicators (client-side)</h3>
+            <div id="indicators" class="ind-grid">—</div>
+          </div>
+          <div class="card">
+            <h3>Candle snapshot (synthetic / free source)</h3>
+            <canvas id="miniChart" width="600" height="220"></canvas>
+            <p class="muted small">For full historical depth, connect your own MT5 or data feed later.</p>
+          </div>
+        </div>
+
+        <div id="tab-poi" class="tab-panel" hidden>
+          <div class="card">
+            <h3>POI Engine — Structure & Liquidity</h3>
+            <p class="muted">D1/H4 structure, BOS, CHoCH, liquidity sweeps, displacement (rule-based on available candles).</p>
+            <div id="poiOutput" class="poi-output">Run analysis to populate.</div>
+            <button id="runPoiBtn" class="primary-btn">Run POI scan</button>
+          </div>
+        </div>
+
+        <div id="tab-agents" class="tab-panel" hidden>
+          <div id="pairAgents" class="agent-grid"></div>
+        </div>
+
+        <div id="tab-history" class="tab-panel" hidden>
+          <div class="card">
+            <h3>Analysis history (this pair)</h3>
+            <div id="pairHistory" class="history-list">No saved analyses yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MACRO -->
+      <section id="macroView" class="module-view" hidden>
+        <div class="eyebrow">ECONOMIC INTELLIGENCE</div>
+        <h1>Macro dashboard</h1>
+        <p class="module-intro">Public World Bank annual indicators + free FX rates for strength.</p>
+        <div class="macro-actions">
+          <button id="updateMacroBtn" class="primary-btn">Update macro data</button>
+          <button id="updateStrengthBtn" class="ghost-btn">Refresh strength</button>
+          <span id="macroStatus" class="status">Not yet updated</span>
+        </div>
+        <div class="notice"><strong>Limitation:</strong> World Bank data is annual and lagged. Use only as long-term context.</div>
+        <div id="macroGrid" class="macro-grid">
+          <div class="empty-state">Tap Update macro data.</div>
+        </div>
+        <h2 class="section-title">Currency strength meter</h2>
+        <div id="strengthMeter" class="strength-meter"></div>
+      </section>
+
+      <!-- AGENTS -->
+      <section id="agentsView" class="module-view" hidden>
+        <div class="eyebrow">SPECIALIST RESEARCH</div>
+        <h1>Seven intelligence agents</h1>
+        <p class="module-intro">Rule-based specialist functions. They run on free public data + local calculations.</p>
+        <div id="agentGrid" class="agent-grid"></div>
+        <button id="runAllAgentsBtn" class="primary-btn">Run all agents now</button>
+        <div id="agentResults" class="agent-results"></div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="historyView" class="module-view" hidden>
+        <div class="eyebrow">RESEARCH LOG</div>
+        <h1>Analysis history</h1>
+        <p class="module-intro">Stored locally in this browser.</p>
+        <div class="toolbar">
+          <button id="exportHistoryBtn" class="ghost-btn">Export JSON</button>
+          <button id="clearHistoryBtn" class="danger-btn">Clear all</button>
+        </div>
+        <div id="globalHistory" class="history-list">No entries yet.</div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settingsView" class="module-view" hidden>
+        <div class="eyebrow">CONFIGURATION</div>
+        <h1>Settings</h1>
+        <div class="card">
+          <h3>Data & refresh</h3>
+          <label class="switch-row">
+            <span>Auto refresh every 60 min (while tab open)</span>
+            <input type="checkbox" id="autoRefresh" />
+          </label>
+          <label class="switch-row">
+            <span>Use synthetic candles when free source fails</span>
+            <input type="checkbox" id="useSynthetic" checked />
+          </label>
+        </div>
+        <div class="card">
+          <h3>Notifications (browser)</h3>
+          <p class="muted">Browser Notification API only. True Android push needs a backend you host.</p>
+          <button id="enableNotifBtn" class="ghost-btn">Request notification permission</button>
+        </div>
+        <div class="card">
+          <h3>Account</h3>
+          <p>Logged in as <strong id="settingsUser"></strong></p>
+          <button id="logoutBtn" class="danger-btn">Log out</button>
+        </div>
+        <div class="card">
+          <h3>About & limitations</h3>
+          <ul class="about-list">
+            <li>Free data: fxapi.app (~5 min), Frankfurter.dev, fawazahmed0 CDN, World Bank, client-side TA.</li>
+            <li>No live MT5 bridge in this build (requires your terminal + small bridge).</li>
+            <li>POI engine is deterministic rules on available OHLC, not institutional order-flow.</li>
+            <li>All history stays in localStorage of this browser.</li>
+            <li>Version 1.0.0-free · Built for GitHub Pages / any static host.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn selected" data-view="dashboardView">Home</button>
+      <button class="nav-btn" data-view="marketsView">Markets</button>
+      <button class="nav-btn" data-view="macroView">Macro</button>
+      <button class="nav-btn" data-view="agentsView">Agents</button>
+      <button class="nav-btn" data-view="historyView">History</button>
+      <button class="nav-btn" data-view="settingsView">Settings</button>
+    </nav>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
